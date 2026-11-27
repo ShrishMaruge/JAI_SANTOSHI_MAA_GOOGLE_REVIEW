@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#541727">
+  <meta name="description" content="Share your shopping experience with Jai Santoshi Maa 1Gram Gold Jewellery.">
+  <title>Jai Santoshi Maa | Share Your Experience</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --wine: #541727;
+      --wine-2: #78283d;
+      --gold: #c6a064;
+      --cream: #fffaf3;
+      --bg: #f7f3ed;
+      --ink: #302722;
+      --muted: #897c73;
+      --line: #ece1d1;
+      --green: #28744e;
+      --shadow: 0 12px 35px rgba(65, 25, 25, .065);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 "DM Sans", sans-serif;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(198, 160, 100, .5);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 38px 18px 82px;
+      text-align: center;
+      color: white;
+      background:
+        radial-gradient(ellipse at 10% 10%, #934657 0, transparent 38%),
+        radial-gradient(ellipse at 95% 90%, #8b4052 0, transparent 35%),
+        linear-gradient(135deg, #35101d, #541727 60%, #76263b);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      color: rgba(228, 198, 139, .15);
+      content: "✦";
+      font-size: 90px;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: 5px;
+      left: 5%;
+    }
+
+    .hero::after {
+      right: 5%;
+      bottom: 15px;
+    }
+
+    .brand-logo {
+      display: grid;
+      width: 73px;
+      height: 73px;
+      margin: 0 auto 13px;
+      place-items: center;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+      color: #f1d7a4;
+      font: 26px "Playfair Display", serif;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: #f5dfb5;
+      font: 600 clamp(28px, 6vw, 42px)/1.2 "Playfair Display", serif;
+    }
+
+    .brand-subtitle {
+      margin-top: 9px;
+      color: #f9e9cd;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .hero-description {
+      margin: 16px 0 0;
+      color: #f6e9e2;
+      font-size: 14px;
+    }
+
+    .hero-divider {
+      width: 75px;
+      height: 1px;
+      margin: 18px auto 0;
+      background: var(--gold);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: min(700px, calc(100% - 28px));
+      margin: -44px auto 30px;
+    }
+
+    .card {
+      margin-bottom: 16px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-card {
+      padding: 23px 20px;
+      text-align: center;
+    }
+
+    .welcome-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      place-items: center;
+      border-radius: 15px;
+      background: #f8efdf;
+      color: var(--wine);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .welcome-card h2,
+    .review-intro h2 {
+      margin: 0;
+      color: var(--wine);
+      font: 600 22px "Playfair Display", serif;
+    }
+
+    .welcome-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .progress-card {
+      padding: 17px 20px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #eee8df;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--wine), var(--gold));
+      transition: width .3s ease;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step-number {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      flex: none;
+      place-items: center;
+      border-radius: 12px;
+      background: #f6ecdc;
+      color: var(--wine);
+      font-weight: 800;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .section-heading p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .selection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .option {
+      position: relative;
+      display: flex;
+      min-height: 118px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+      padding: 10px 5px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fffdfa;
+      color: var(--ink);
+      text-align: center;
+      transition: .18s;
+    }
+
+    .option:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+    }
+
+    .product-photo {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      background: #f6ecdc;
+      box-shadow: 0 2px 8px rgba(48, 39, 34, .08);
+      object-fit: cover;
+    }
+
+    .option-name {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .check {
+      position: absolute;
+      z-index: 1;
+      top: 6px;
+      right: 7px;
+      display: grid;
+      width: 19px;
+      height: 19px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e9e2d9;
+      color: transparent;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .option[aria-pressed="true"] {
+      border: 1.5px solid var(--gold);
+      background: #fbf2e4;
+      color: var(--wine);
+      box-shadow: 0 3px 12px rgba(198, 160, 100, .11);
+    }
+
+    .option[aria-pressed="true"] .check {
+      background: var(--wine);
+      color: white;
+    }
+
+    .likes-grid .option {
+      min-height: 44px;
+      align-items: flex-start;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .likes-grid .check {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .selection-count {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .generation-status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 11px;
+      background: #f7f5f1;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .generation-status.ready {
+      background: #edf7ef;
+      color: var(--green);
+    }
+
+    .status-icon {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      flex: none;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .review-section {
+      display: none;
+    }
+
+    .review-section.show {
+      display: block;
+      animation: appear .3s ease;
+    }
+
+    @keyframes appear {
+      from {
+        transform: translateY(10px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .review-intro {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .review-badge {
+      display: inline-flex;
+      margin-bottom: 11px;
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: #f5eddf;
+      color: var(--wine);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .review-intro h2 {
+      font-size: 25px;
+    }
+
+    .review-intro p,
+    .google-help {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .review-editor {
+      width: 100%;
+      min-height: 185px;
+      padding: 12px;
+      resize: vertical;
+      border: 1px solid #e6d5b9;
+      border-radius: 10px;
+      background: #fffbf4;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .review-editor:focus {
+      border-color: var(--gold);
+    }
+
+    .char-count {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .submit-btn,
+    .secondary-btn {
+      width: 100%;
+      border-radius: 13px;
+      font-weight: 800;
+      transition: .18s;
+    }
+
+    .submit-btn {
+      margin-top: 16px;
+      padding: 15px;
+      border: 0;
+      background: linear-gradient(110deg, var(--wine), #853449);
+      color: white;
+      font-size: 14px;
+      box-shadow: 0 7px 20px rgba(84, 23, 39, .15);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid var(--gold);
+      background: var(--cream);
+      color: var(--wine);
+      font-size: 13px;
+    }
+
+    .copy-status {
+      display: none;
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 10px;
+      background: #edf7ef;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .google-help {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .footer {
+      padding: 20px 10px 32px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+      text-align: center;
+    }
+
+    .footer strong,
+    .footer a {
+      color: var(--wine);
+    }
+
+    .footer strong {
+      letter-spacing: .5px;
+    }
+
+    .footer a {
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 430px) {
+      .container {
+        width: calc(100% - 20px);
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .selection-grid {
+        gap: 7px;
+      }
+
+      .option {
+        min-height: 108px;
+        padding: 8px 3px;
+      }
+
+      .product-photo {
+        width: 60px;
+        height: 60px;
+      }
+
+      .option-name {
+        font-size: 10px;
+      }
+
+      .likes-grid .option {
+        min-height: 42px;
+        padding: 9px 12px;
+      }
+
+      .hero {
+        padding-top: 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="brand-logo" aria-hidden="true">JSM</div>
+    <h1>Jai Santoshi Maa</h1>
+    <div class="brand-subtitle">1GRAM GOLD JEWELLERY</div>
+    <p class="hero-description">
+      Every purchase has a story.<br>
+      We'd love to hear yours!
+    </p>
+    <div class="hero-divider"></div>
+  </header>
+
+  <main class="container">
+    <section class="card welcome-card">
+      <div class="welcome-icon" aria-hidden="true">JSM</div>
+      <h2>Thank You for Shopping With Us!</h2>
+      <p>Your experience matters to us. Share what you purchased and what you genuinely enjoyed about your visit.</p>
+    </section>
+
+    <section class="card progress-card" aria-label="Review completion">
+      <div class="progress-top">
+        <span id="progressLabel">Let's get started</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Review setup progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div class="step-number">01</div>
+        <div>
+          <h2>What did you purchase?</h2>
+          <p>Select all jewellery items you purchased.</p>
+        </div>
+      </div>
+
+      <div class="selection-grid" id="products" aria-label="Purchased jewellery">
+        <button type="button" class="option" data-value="Bangles" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDX3vMHdOjfyQejKeD3eyyh1bDozp8lsOV3wxNyX0jzg&s=10" alt="Ornate gold bangles" loading="lazy">
+          <span class="option-name">Bangles</span>
+        </button>
+
+        <button type="button" class="option" data-value="Rings" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://baseec-img-mng.akamaized.net/images/item/origin/85d20631301a2319abc5c8e7d0e9981e.jpg?im=Resize%2Cwidth%3D240%2Ctype%3Dnormal" alt="Gold ring" loading="lazy">
+          <span class="option-name">Rings</span>
+        </button>
+
+        <button type="button" class="option" data-value="Chains" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDTVhCfTsP26MJ4I0IQpVU7a86E_9orFxI4EVmSJPkUA&s=10" alt="Gold chain necklace" loading="lazy">
+          <span class="option-name">Chains</span>
+        </button>
+
+        <button type="button" class="option" data-value="Necklaces" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2KuShZ7SwYv1cZbUWvTA42T3cteoVVmO89p6JN9NW_w&s=10" alt="Gold necklace" loading="lazy">
+          <span class="option-name">Necklaces</span>
+        </button>
+
+        <button type="button" class="option" data-value="Earrings" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://images.unsplash.com/photo-1689775701503-9e31125f0183?auto=format&fit=crop&w=240&h=240&q=80" alt="Gold hoop earrings" loading="lazy">
+          <span class="option-name">Earrings</span>
+        </button>
+
+        <button type="button" class="option" data-value="Bracelets" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-KhU97b7hBqGlSdzBomnzRGkvAmxvDiRShqKJ2EErQg&s=10" alt="Gold chain bracelet" loading="lazy">
+          <span class="option-name">Bracelets</span>
+        </button>
+
+        <button type="button" class="option" data-value="Anklets" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://us.kalyanjewellers.net/media/catalog/product/7/0/700011901354_2.jpg?bg-color=255%2C255%2C255&canvas=240%3A240&fit=bounds&height=240&width=240" alt="Gold anklet" loading="lazy">
+          <span class="option-name">Anklets</span>
+        </button>
+
+        <button type="button" class="option" data-value="Pendants" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://vibholm.dk/cdn/shop/files/9KYG-GP3556-N_1.jpg?v=1726568011" alt="Gold pendant necklace" loading="lazy">
+          <span class="option-name">Pendants</span>
+        </button>
+
+        <button type="button" class="option" data-value="Jewellery Sets" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQplZQAVkKWLg2N6nLmwQNcl3ItgsFUbrx1sDeKCijE-w&s=10" alt="Gold necklace and matching earrings set" loading="lazy">
+          <span class="option-name">Bridal jewellery</span>
+        </button>
+
+        <button type="button" class="option" data-value="Mangalsutras" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://www.tanishq.co.in/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dw7b63a6e2/images/hi-res/51D4B2YFEAA00_1.jpg" alt="Traditional gold mangalsutra" loading="lazy">
+          <span class="option-name">Mangalsutras</span>
+        </button>
+
+        <button type="button" class="option" data-value="Nose Pins" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://ppjeweller.com/cdn/shop/files/R0A0714_large.jpg?v=1764167655" alt="Gold nose pin" loading="lazy">
+          <span class="option-name">Nose Pins</span>
+        </button>
+
+        <button type="button" class="option" data-value="Other jewellery" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <img class="product-photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShOEgZF099uOGgNSjcQd74g3np4kCp5sbDfZlO4Qht0Q&s=10" alt="Gold jewellery collection" loading="lazy">
+          <span class="option-name">other jewellery iteams</span>
+        </button>
+      </div>
+
+      <p class="selection-count" id="productCount" aria-live="polite">0 items selected</p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div class="step-number">02</div>
+        <div>
+          <h2>What did you love about us?</h2>
+          <p>Choose only what reflects your experience.</p>
+        </div>
+      </div>
+
+      <div class="selection-grid likes-grid" id="likes" aria-label="Things you appreciated">
+        <button type="button" class="option" data-value="the beautiful jewellery collection" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Amazing Collection</span>
+        </button>
+
+        <button type="button" class="option" data-value="the jewellery quality" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Good Quality</span>
+        </button>
+
+        <button type="button" class="option" data-value="the friendly staff behaviour" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Friendly Staff</span>
+        </button>
+
+        <button type="button" class="option" data-value="the attractive designs" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Beautiful Designs</span>
+        </button>
+
+        <button type="button" class="option" data-value="the reasonable pricing" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Good Pricing</span>
+        </button>
+
+        <button type="button" class="option" data-value="the wide variety of jewellery" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Wide Variety</span>
+        </button>
+
+        <button type="button" class="option" data-value="the helpful customer service" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Customer Service</span>
+        </button>
+
+        <button type="button" class="option" data-value="the traditional jewellery designs" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Traditional Designs</span>
+        </button>
+
+        <button type="button" class="option" data-value="the overall shopping experience" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="option-name">Shopping Experience</span>
+        </button>
+      </div>
+
+      <p class="selection-count" id="likesCount" aria-live="polite">0 preferences selected</p>
+
+      <div class="generation-status" id="generationStatus" role="status">
+        <span class="status-icon" aria-hidden="true">i</span>
+        <span id="statusText">Choose at least one purchase and one thing you appreciated to create a draft.</span>
+      </div>
+    </section>
+
+    <section class="card review-section" id="reviewSection" aria-labelledby="reviewTitle">
+      <div class="review-intro">
+        <div class="review-badge">YOUR PERSONALIZED DRAFT</div>
+        <h2 id="reviewTitle">Your Experience, Your Words</h2>
+        <p>This editable draft uses your selections. Please review it and keep only what is accurate to your experience.</p>
+      </div>
+
+      <label class="editor-label" for="reviewText">Your review draft</label>
+      <textarea
+        id="reviewText"
+        class="review-editor"
+        maxlength="1500"
+        spellcheck="true"
+        aria-describedby="reviewCount"
+      ></textarea>
+
+      <div class="char-count" id="reviewCount"><span id="reviewChars">0</span>/1500</div>
+
+      <button class="submit-btn" id="submitButton" type="button">
+        <span>Continue to Google Reviews</span>
+        <span aria-hidden="true"> →</span>
+      </button>
+
+      <button class="secondary-btn" id="generateAnother" type="button">Generate another version</button>
+      <button class="secondary-btn" id="copyButton" type="button">Copy review draft</button>
+      <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+
+      <p class="google-help">
+        Your draft is copied and Google Reviews opens in a new tab. Paste it there, edit as needed,
+        and submit only if it reflects your own experience.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <strong>JAI SANTHOSHI MAA</strong><br>
+      1GRAM GOLD JEWELLERY<br>
+      WHOLESALE AND RETAIL<br><br>
+      <a
+        href="https://maps.app.goo.gl/Gwt5dHAfxXuyGNcC6?g_st=aw"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Find Our Store on Google Maps</a>
+      <br><br>
+      Thank you for choosing us!
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = selector => document.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      const GOOGLE_REVIEW_URL = "https://g.page/r/CYdYY-adwG_RECE/review";
+
+      const productGrid = $("#products");
+      const likesGrid = $("#likes");
+      const reviewSection = $("#reviewSection");
+      const reviewText = $("#reviewText");
+      const draftHistory = new Set();
+
+      function selected(root) {
+        return $$('.option[aria-pressed="true"]', root).map(button => button.dataset.value);
+      }
+
+      function updateCountsAndProgress() {
+        const productCount = selected(productGrid).length;
+        const likesCount = selected(likesGrid).length;
+
+        $("#productCount").textContent =
+          `${productCount} ${productCount === 1 ? "item" : "items"} selected`;
+
+        $("#likesCount").textContent =
+          `${likesCount} ${likesCount === 1 ? "preference" : "preferences"} selected`;
+
+        const completedSteps = (productCount > 0 ? 1 : 0) + (likesCount > 0 ? 1 : 0);
+        const percent = Math.round((completedSteps / 2) * 100);
+
+        $("#progressFill").style.width = `${percent}%`;
+        $("#progressPercent").textContent = `${percent}%`;
+        $(".progress-track").setAttribute("aria-valuenow", percent);
+
+        $("#progressLabel").textContent =
+          percent === 100 ? "Draft ready" :
+          percent > 0 ? "One more step" :
+          "Let's get started";
+      }
+
+      function joinList(items) {
+        return items.length < 2
+          ? items[0]
+          : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+      }
+
+      function makeDraft() {
+        const products = selected(productGrid);
+        const likes = selected(likesGrid);
+
+        if (!products.length || !likes.length) {
+          reviewSection.classList.remove("show");
+          $("#generationStatus").classList.remove("ready");
+          $("#statusText").textContent =
+            "Choose at least one purchase and one thing you appreciated to create a draft.";
+          return;
+        }
+
+        const productText = joinList(products);
+        const likesText = joinList(likes);
+
+        const openings = [
+          `I recently visited Jai Santoshi Maa and purchased ${productText}.`,
+          `During my visit to Jai Santoshi Maa, I chose ${productText}.`,
+          `I shopped at Jai Santoshi Maa and picked out ${productText}.`,
+          `My recent visit to Jai Santoshi Maa included a purchase of ${productText}.`,
+          `At Jai Santoshi Maa, I found ${productText} during my visit.`,
+          `I recently bought ${productText} from Jai Santoshi Maa.`,
+          `On my visit to Jai Santoshi Maa, I purchased ${productText}.`,
+          `I stopped by Jai Santoshi Maa and selected ${productText}.`
+        ];
+
+        const appreciations = likes.length === 1
+          ? [
+              `I especially appreciated ${likesText}.`,
+              `What stood out to me was ${likesText}.`,
+              `I particularly liked ${likesText}.`,
+              `One part of the visit I valued was ${likesText}.`,
+              `I enjoyed ${likesText}.`,
+              `${likesText} was a highlight for me.`,
+              `I was pleased with ${likesText}.`,
+              `I liked ${likesText} most.`
+            ]
+          : [
+              `I especially appreciated ${likesText}.`,
+              `What stood out to me were ${likesText}.`,
+              `I particularly liked ${likesText}.`,
+              `The parts of the visit I valued most were ${likesText}.`,
+              `I enjoyed ${likesText}.`,
+              `My highlights were ${likesText}.`,
+              `I was pleased with ${likesText}.`,
+              `I appreciated these parts of my visit: ${likesText}.`
+            ];
+
+        const closings = [
+          "Thank you.",
+          "Thank you for the visit.",
+          "Thanks for your time.",
+          "I appreciate it.",
+          "Thank you for reading my feedback."
+        ];
+
+        const candidates = [];
+
+        for (const opening of openings) {
+          for (const appreciation of appreciations) {
+            for (const closing of closings) {
+              candidates.push(`${opening} ${appreciation} ${closing}`);
+            }
+          }
+        }
+
+        let available = candidates.filter(candidate => !draftHistory.has(candidate));
+
+        if (!available.length) {
+          draftHistory.clear();
+          available = candidates;
+        }
+
+        const draft = available[Math.floor(Math.random() * available.length)];
+
+        draftHistory.add(draft);
+        reviewText.value = draft;
+        reviewText.dataset.autogenerated = "true";
+        reviewSection.classList.add("show");
+
+        $("#generationStatus").classList.add("ready");
+        $("#statusText").textContent =
+          "A fresh editable draft is ready. Check that every detail matches your experience.";
+        $("#reviewChars").textContent = reviewText.value.length;
+        $("#copyStatus").style.display = "none";
+      }
+
+      [productGrid, likesGrid].forEach(grid => {
+        grid.addEventListener("click", event => {
+          const button = event.target.closest(".option");
+          if (!button) return;
+
+          const isSelected = button.getAttribute("aria-pressed") === "true";
+          button.setAttribute("aria-pressed", String(!isSelected));
+
+          updateCountsAndProgress();
+          makeDraft();
+        });
+      });
+
+      $("#generateAnother").addEventListener("click", makeDraft);
+
+      reviewText.addEventListener("input", () => {
+        reviewText.dataset.autogenerated = "false";
+        $("#reviewChars").textContent = reviewText.value.length;
+      });
+
+      async function copyDraft() {
+        const text = reviewText.value.trim();
+
+        if (!text) {
+          $("#copyStatus").style.display = "block";
+          $("#copyStatus").textContent = "Create a draft first.";
+          return false;
+        }
+
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          reviewText.focus();
+          reviewText.select();
+
+          const copied = document.execCommand("copy");
+
+          if (!copied) {
+            $("#copyStatus").style.display = "block";
+            $("#copyStatus").textContent =
+              "Copy was blocked. Select and copy the text above.";
+            return false;
+          }
+        }
+
+        $("#copyStatus").style.display = "block";
+        $("#copyStatus").textContent =
+          "Draft copied. You can paste it into Google Reviews.";
+
+        return true;
+      }
+
+      $("#copyButton").addEventListener("click", copyDraft);
+
+      $("#submitButton").addEventListener("click", async () => {
+        const copied = await copyDraft();
+
+        if (copied) {
+          window.location.assign(GOOGLE_REVIEW_URL);
+        }
+      });
+
+      updateCountsAndProgress();
+    })();
+  </script>
+</body>
+</html>
